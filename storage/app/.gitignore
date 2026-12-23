@@ -1,0 +1,10 @@
+*
+!private/
+!public/
+!.gitignore
+
+# ⚠️ The CV templates are shipped assets, not uploads. They are the contract the
+# generator fills (T6.5) — a deploy without them makes every "Generate CV" fail
+# with "template missing", so they must live in the repository.
+!templates/
+!templates/*.docx

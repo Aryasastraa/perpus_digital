@@ -1,0 +1,50 @@
+.driver-popover.app-guide {
+    max-width: 380px;
+    border-radius: 8px;
+    padding: 18px;
+    font-family: inherit;
+}
+
+.app-guide .driver-popover-title {
+    color: #0d4178;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.app-guide .driver-popover-description {
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.app-guide .driver-popover-description ul {
+    margin-top: 6px;
+    padding-left: 16px;
+    list-style: disc;
+}
+
+.app-guide .driver-popover-description li + li {
+    margin-top: 4px;
+}
+
+.app-guide .driver-popover-progress-text {
+    color: #94a3b8;
+}
+
+.app-guide .driver-popover-footer button {
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 12px;
+    text-shadow: none;
+}
+
+.app-guide .driver-popover-next-btn {
+    border-color: #2383e7;
+    background: #2383e7;
+    color: #fff;
+}
+
+.app-guide .driver-popover-next-btn:hover,
+.app-guide .driver-popover-next-btn:focus {
+    background: #0d4178;
+}

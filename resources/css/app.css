@@ -1,0 +1,225 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@source '../views';
+@source '../js';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@theme {
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+}
+
+@theme inline {
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+    --radius-2xl: calc(var(--radius) + 8px);
+    --radius-3xl: calc(var(--radius) + 12px);
+    --radius-4xl: calc(var(--radius) + 16px);
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+    /* Brand palette — placeholder values. Swap these (and the oklch
+       theme variables below) to rebrand the whole app in one place. */
+    --color-brand-secondary: #2383e7;
+
+    --color-brand-primary: #0d4178;
+    --color-brand-primary-light: #0c3c6e;
+    --color-brand-primary-dark: #092d53;
+    --color-brand-accent: #ffbd59;
+    --color-brand-accent-light: #e8c06a;
+    --color-brand-accent-dark: #b8902e;
+    --color-brand-light: #eef2f7;
+    --color-brand-lighter: #f5f7fa;
+    --color-brand-muted: #6b7e96;
+
+    --color-brand-primary-mid: #135ead;
+    --color-brand-accent-hover: #e6a93d;
+    --color-brand-softblack: #0e1a2b;
+    --color-brand-body: rgba(30, 30, 30, 0.75);
+}
+
+:root {
+    --radius: 0.65rem;
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.141 0.005 285.823);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.141 0.005 285.823);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.141 0.005 285.823);
+
+    /* brand-accent #ffbd59 */
+    --primary: oklch(0.841 0.138 75.1);
+    --primary-foreground: oklch(0.375 0.107 253.9);
+
+    /* brand-light #eef2f7 */
+    --secondary: oklch(0.96 0.008 253.9);
+    --secondary-foreground: oklch(0.375 0.107 253.9);
+
+    --muted: oklch(0.96 0.008 253.9);
+    --muted-foreground: oklch(0.52 0.02 253.9);
+
+    /* brand-accent-light tint */
+    --accent: oklch(0.94 0.04 75.1);
+    --accent-foreground: oklch(0.375 0.107 253.9);
+
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: oklch(0.91 0.01 253.9);
+    --input: oklch(0.91 0.01 253.9);
+
+    /* brand-accent */
+    --ring: oklch(0.841 0.138 75.1);
+
+    /* Alternating accent and primary, so a chart reads as the brand. */
+    --chart-1: oklch(0.841 0.138 75.1);
+    --chart-2: oklch(0.609 0.174 253.7);
+    --chart-3: oklch(0.674 0.121 85.5);
+    --chart-4: oklch(0.375 0.107 253.9);
+    --chart-5: oklch(0.295 0.08 253.3);
+
+    /* brand-lighter #f5f7fa */
+    --sidebar: oklch(0.975 0.005 258.3);
+    --sidebar-foreground: oklch(0.375 0.107 253.9);
+
+    /* brand-primary #0d4178 */
+    --sidebar-primary: oklch(0.375 0.107 253.9);
+    --sidebar-primary-foreground: oklch(1 0 0);
+
+    /* brand-light */
+    --sidebar-accent: oklch(0.94 0.01 253.9);
+    --sidebar-accent-foreground: oklch(0.375 0.107 253.9);
+
+    --sidebar-border: oklch(0.91 0.01 253.9);
+    --sidebar-ring: oklch(0.841 0.138 75.1);
+}
+
+.dark {
+    /* brand-primary-dark #092d53 */
+    --background: oklch(0.22 0.06 253.3);
+    --foreground: oklch(0.95 0.005 253.9);
+
+    /* brand-primary #0d4178 */
+    --card: oklch(0.295 0.08 253.3);
+    --card-foreground: oklch(0.95 0.005 253.9);
+    --popover: oklch(0.295 0.08 253.3);
+    --popover-foreground: oklch(0.95 0.005 253.9);
+
+    /* brand-accent #ffbd59 */
+    --primary: oklch(0.841 0.138 75.1);
+    --primary-foreground: oklch(0.22 0.06 253.3);
+
+    /* brand-primary-light #0c3c6e */
+    --secondary: oklch(0.355 0.1 253.5);
+    --secondary-foreground: oklch(0.95 0.005 253.9);
+
+    --muted: oklch(0.355 0.1 253.5);
+    --muted-foreground: oklch(0.72 0.03 253.9);
+
+    /* brand-accent dark tint */
+    --accent: oklch(0.3 0.06 75.1);
+    --accent-foreground: oklch(0.95 0.005 253.9);
+
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.841 0.138 75.1);
+
+    --chart-1: oklch(0.841 0.138 75.1);
+    --chart-2: oklch(0.609 0.174 253.7);
+    --chart-3: oklch(0.674 0.121 85.5);
+    --chart-4: oklch(0.72 0.12 253.7);
+    --chart-5: oklch(0.5 0.09 253.5);
+
+    /* brand-primary-light */
+    --sidebar: oklch(0.295 0.08 253.3);
+    --sidebar-foreground: oklch(0.95 0.005 253.9);
+
+    /* brand-accent */
+    --sidebar-primary: oklch(0.841 0.138 75.1);
+    --sidebar-primary-foreground: oklch(0.22 0.06 253.3);
+
+    --sidebar-accent: oklch(0.355 0.1 253.5);
+    --sidebar-accent-foreground: oklch(0.95 0.005 253.9);
+
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.841 0.138 75.1);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Firefox */
+input[type='number'] {
+    -moz-appearance: textfield;
+}
+
+/*
+ * ⚠️ iOS Safari zooms the page into any text control whose font is under 16px,
+ * and leaves it zoomed after the keyboard closes. Many controls here are drawn
+ * at 14px on purpose (`text-sm` passed to <Input>, native <select>, the
+ * combobox search, the rich-text editor), and fixing each one would miss the
+ * next. So the floor is set once, for iOS only.
+ *
+ * - `@supports (-webkit-touch-callout: none)` matches iOS/iPadOS WebKit only,
+ *   so Android and desktop keep the designed 14px.
+ * - `max(16px, 1em)` raises small text and never shrinks a larger one.
+ * - Not `maximum-scale=1` on the viewport: that also disables pinch-zoom,
+ *   which people with low vision rely on.
+ */
+@supports (-webkit-touch-callout: none) {
+    input:not([type='checkbox']):not([type='radio']):not([type='range']):not(
+            [type='file']
+        ),
+    textarea,
+    select,
+    [contenteditable='true'] {
+        font-size: max(16px, 1em) !important;
+    }
+}
