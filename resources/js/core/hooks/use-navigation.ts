@@ -6,6 +6,7 @@ import {
     FileSpreadsheet,
     LayoutDashboard,
     KeyRound,
+    Library,
     ScrollText,
     Settings,
     ShieldCheck,
@@ -50,6 +51,7 @@ export const ICONS: Record<string, LucideIcon> = {
     FileSpreadsheet,
     KeyRound,
     LayoutDashboard,
+    Library,
     ScrollText,
     Settings,
     ShieldCheck,
@@ -83,7 +85,7 @@ export const GUIDE: NavItem = {
  * these rather than dropped, so a module can introduce a new group
  * (`Module::$group`) without touching this file.
  */
-const GROUP_ORDER = ['General', 'System'];
+const GROUP_ORDER = ['General', 'Perpustakaan', 'System'];
 
 export function useNavigation(): NavGroup[] {
     const { navigation } = useAccess();

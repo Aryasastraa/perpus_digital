@@ -150,7 +150,7 @@ it('keeps the sidebar group order in step with the groups modules declare', func
         ->values()
         ->all();
 
-    expect($names[1])->toBe(['General', 'System'])
+    expect($names[1])->toBe(['General', 'Perpustakaan', 'System'])
         ->and($names[1])->toContain(...$declared);
 });
 
